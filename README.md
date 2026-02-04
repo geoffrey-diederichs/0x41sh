@@ -14,24 +14,6 @@ Shell UNIX minimal (style tcsh), compilé **sans libc** (nolibc).
 
 ---
 
-## Structure du code
-
-| Fichier | Rôle |
-|--------|------|
-| `src/crt0.asm` | Point d’entrée (argc, argv, envp → main) |
-| `src/main.c` | Parsing des options, shell_init, shell_loop / -c |
-| `src/shell.c` | Boucle principale, prompt, pipelines, redirections, variables |
-| `src/parse.c` | Parser (tokens, guillemets, variables) |
-| `src/builtin.c` | Implémentation des builtins |
-| `src/exec.c` | Recherche dans PATH, fork/execve |
-| `src/syscall.c` | Wrappers syscall (read, write, fork, execve, pipe, dup2, etc.) |
-| `src/string.c` | strlen, strcpy, strcmp, strchr, strncmp |
-| `src/stdio.c` | putchar, puts, printf, getline |
-| `src/malloc.c` | malloc, free, realloc |
-| `src/types.h` | Types et numéros de syscall x86_64 |
-
----
-
 ## Comment utiliser le projet
 
 ### Compilation
